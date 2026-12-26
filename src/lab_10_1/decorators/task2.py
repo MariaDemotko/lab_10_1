@@ -1,13 +1,16 @@
 from functools import wraps
+import logging
+
+logger = logging.getLogger("<package>.<имя_модуля>")
 
 
 def log_calls(func):
     @wraps(func)
     def wrapper(*args, **kwargs):
         result = func(*args, **kwargs)
-        print(f"Вызвана функция {func.__name__}")
-        print(f"Аргументы: {args}, {kwargs}")
-        print(f"Результат: {result}")
+        logger.info(f"Вызвана функция {func.__name__}")
+        logger.info(f"Аргументы: {args}, {kwargs}")
+        logger.info(f"Результат: {result}")
         return result
 
     return wrapper

@@ -1,6 +1,9 @@
 from collections.abc import Iterator
 
 from ..factories.task1 import Operation, Product
+import logging
+
+logger = logging.getLogger("<package>.<имя_модуля>")
 
 
 class Pipline:
@@ -14,7 +17,7 @@ class Pipline:
             if verbose:
                 print(f"После операции {operation.__name__}:")
                 for item in current:
-                    print(f"    {item}")
+                    logger.info(f"    {item}")
         return current
 
     def __len__(self) -> int:
